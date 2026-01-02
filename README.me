@@ -1,0 +1,77 @@
+# Admin Login System
+
+This project now includes a complete admin login system using Express.js, MySQL, and sessions.
+
+## Features
+
+- Session-based authentication
+- MySQL database integration
+- Secure password hashing with bcrypt
+- Automatic password migration (plain text → hashed)
+- Error handling for invalid credentials
+- Protected admin panel
+
+## Database Setup
+
+The system uses the existing `cc_web` database with an `admin` table containing:
+- `idadmin` (primary key)
+- `username`
+- `password` (now securely hashed with bcrypt)
+
+**Important**: If you get "Data too long for column 'password'" errors, run:
+```sql
+ALTER TABLE admin MODIFY COLUMN password VARCHAR(255) NOT NULL;
+```
+
+Make sure your MySQL database is running and contains the `admin` table with at least one admin user.
+
+## Installation
+
+1. Install dependencies:
+```bash
+npm install
+```
+
+2. Ensure MySQL is running with the correct database and table.
+
+3. **Optional**: Migrate existing plain text passwords to hashed passwords:
+```bash
+npm run migrate-passwords
+# or
+node migrate_passwords.js
+```
+
+## Usage
+
+1. Start the server:
+```bash
+node index.js
+```
+
+2. Visit `http://localhost:4000/admin/login`
+
+3. Login with valid admin credentials from your database
+
+4. After successful login, you'll be redirected to the admin panel
+
+## Password Security
+
+- **Automatic Hashing**: Passwords are automatically hashed using bcrypt with 12 salt rounds
+- **Migration Support**: Existing plain text passwords are automatically migrated to hashed versions on first login
+- **Secure Comparison**: All password verification uses bcrypt.compare() for timing-safe comparison
+- **No Plain Text Storage**: Passwords are never stored in plain text
+
+## Security Notes
+
+- Passwords are securely hashed with bcrypt (12 salt rounds)
+- Change the session secret in `index.js` to a strong, random value
+- Use HTTPS in production (set `secure: true` in session config)
+- The migration script can safely hash existing plain text passwords
+
+Security Features:
+bcrypt Password Hashing: Industry-standard security
+Session-Based Auth: Secure user sessions with logout
+Database Protection: Connection pooling and error handling
+Migration Safety: Automatic password upgrades without service disruption
+Input Validation: Proper credential checking and error messages
+
